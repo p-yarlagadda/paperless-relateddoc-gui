@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Paperless Linker</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button id="drawer" aria-label="Bank confirmations">☰</button
+      ><strong><span data-icon="link"></span> Paperless Linker</strong
+      ><span id="status">Connecting…</span
+      ><select id="scope" aria-label="Bank confirmation scope">
+        <option value="inbox">Full inbox</option>
+        <option value="today">Added today</option>
+        <option value="all">All bank confirmations</option></select
+      ><button
+        id="refresh"
+        title="Refresh Paperless"
+        aria-label="Refresh"
+        data-icon="refresh"
+      ></button>
+    </header>
+    <aside>
+      <h2>Bank confirmations</h2>
+      <input
+        type="search"
+        id="filter"
+        placeholder="Search title or correspondent"
+        aria-label="Filter bank confirmations"
+      />
+      <section id="banks"></section>
+      <button id="more" hidden>Load more</button>
+    </aside>
+    <main>
+      <div id="notice" role="status" hidden></div>
+      <section id="pin" hidden></section>
+      <div id="empty">
+        <span data-icon="link"></span>
+        <h1>Choose a bank confirmation</h1>
+        <p>Select a document to see matches from the same correspondent.</p>
+      </div>
+      <section id="workspace" hidden>
+        <div class="tools">
+          <label
+            >Created
+            <select id="span"></select></label
+          ><input type="date" id="start" aria-label="Start date" hidden /><input
+            type="date"
+            id="end"
+            aria-label="End date"
+            hidden
+          />
+          <select id="size" aria-label="Thumbnail size">
+            <option value="compact">Compact</option>
+            <option value="standard" selected>Standard</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+        <div class="tools">
+          <input
+            type="search"
+            id="title"
+            placeholder="Search document titles"
+            aria-label="Search document titles"
+          /><input
+            type="search"
+            id="person"
+            list="names"
+            aria-label="Correspondent override"
+            placeholder="Target correspondent"
+          /><datalist id="names"></datalist
+          ><select id="kind" aria-label="Document type"></select>
+        </div>
+        <p id="warning"></p>
+        <details id="existing">
+          <summary id="summary">Existing links</summary>
+          <div id="linked" class="grid"></div>
+        </details>
+        <div class="row">
+          <h2 id="matches" aria-live="polite"></h2>
+          <button id="select">Select all visible</button>
+        </div>
+        <div id="grid" class="grid"></div>
+      </section>
+    </main>
+    <footer>
+      <b id="count" aria-live="polite">0 selected</b
+      ><button id="clear">Clear selection</button
+      ><button id="submit" class="primary" disabled>
+        <span data-icon="link"></span><span id="verb">Link selected</span>
+      </button>
+    </footer>
+    <dialog>
+      <h2 id="heading"></h2>
+      <p id="review"></p>
+      <div class="row">
+        <button id="cancel">Cancel</button
+        ><button class="primary" id="confirm">Confirm</button>
+      </div>
+    </dialog>
+  </body>
+</html>
